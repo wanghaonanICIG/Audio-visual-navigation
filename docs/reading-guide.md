@@ -6,18 +6,9 @@
 
 下面展示常见的信息流。具体模型可能采用端到端策略、显式地图或分层规划。
 
-```mermaid
-flowchart LR
-    E[三维环境] --> A[双耳声音]
-    E --> V[RGB 或深度观测]
-    A --> F[空间与语义表征]
-    V --> F
-    F --> M[融合与历史记忆]
-    G[任务目标或语言提示] --> M
-    M --> P[定位与路径决策]
-    P --> X[移动、转向或停止]
-    X --> E
-```
+![声音与视觉经编码、融合和记忆形成导航决策，移动和转向反馈到后续观测](../assets/figures/navigation-loop.png)
+
+读图时沿“当前观测 → 编码与历史状态 → 决策 → 行动 → 下一时刻观测”理解信息流。记忆状态 $m_t$ 随新的声音、视觉及运动信息更新，帮助决策利用此前的观测。不同方法采用的模块与目标提示可以不同，主页提供对应方法入口。[闭环图解](../README.md#perception-loop)
 
 | 任务设置 | 智能体需要解决的问题 | 阅读入口 |
 | --- | --- | --- |
@@ -29,6 +20,35 @@ flowchart LR
 | 主动视听感知 | 利用移动改善声源分离，或利用主动回声学习空间表征 | Move2Hear、VisualEchoes |
 
 论文题名、发表信息和作者资源入口集中列于主页。[论文索引](../README.md#papers) · [相关感知工作](../README.md#related)
+
+<a id="rir"></a>
+## 从房间响应到声音观测
+
+![SoundSpaces 2.0 官方教程中的单通道房间脉冲响应，横轴为时间，显示早期强响应及衰减尾部](../assets/figures/soundspaces2-rir-waveform.png)
+
+**读图先看横轴，再看响应的持续时间。** 这张图来自 SoundSpaces 2.0 官方教程，展示首个接收通道在 48 kHz 采样率下的前 10,000 个采样点，约为 0.208 秒。早期强响应之后存在逐渐衰减的尾部，体现声音传播和房间反射对接收信号的影响。图源为 SoundSpaces 2.0 项目作者，采用 CC BY 4.0 许可。[原始 Notebook](https://github.com/facebookresearch/sound-spaces/blob/287184fd7067a0385558492716355c54875500ee/examples/soundspaces2_quick_tutorial.ipynb) · [来源与许可](../assets/figures/SOURCES.md)
+
+对于给定声源与接收者姿态下的单声源近似静态响应，接收信号可写为
+
+$$
+x_L(t)=(s*h_L)(t)+n_L(t),\qquad
+x_R(t)=(s*h_R)(t)+n_R(t).
+$$
+
+其中 $s$ 为声源波形，$h_L,h_R$ 为两路 RIR，$n_L,n_R$ 为附加噪声。仿真器将声音样本与对应通道的 RIR 卷积，再构造双耳观测。多个声源共同发声时，可以对各声源的传播结果求和。场景几何、材料、源位置与接收者姿态均影响响应。[声学配置](https://github.com/facebookresearch/sound-spaces/blob/main/SoundSpaces2.md) · [声音混合与卷积实现](https://github.com/facebookresearch/sound-spaces/blob/main/soundspaces/simulator.py)
+
+<a id="memory-map"></a>
+## 声音消失后，记忆与地图如何发挥作用
+
+![三幅候选区域示意图，先积累目标位置线索，再通过换位缩小候选区域，静音后沿避障路径继续搜索](../assets/figures/memory-and-map.png)
+
+**从左到右观察候选区域与路径的变化。** 黄色格表示当前目标候选区域，灰色块表示障碍，蓝色实线表示已经走过的轨迹，绿色虚线表示后续规划路径。
+
+1. 首次观测提供粗略方向或位置线索，目标仍可能位于较大的候选区域。
+2. 换位后的声音与视觉观测为位置估计补充约束，智能体将新线索与历史信息结合。
+3. 声音中断后，历史线索仍可支持搜索；规划需要同时考虑视觉提供的可通行区域和障碍。
+
+图中候选区域为手工构造示例，用于解释记忆与规划之间的关系。具体方法可以保存历史特征、目标表征或显式地图。SAVi 使用目标表征与外部记忆，AVLMaps 将跨模态信息存入三维地图，两者提供不同的阅读切入点。[SAVi](https://github.com/facebookresearch/sound-spaces/tree/main/ss_baselines/savi) · [AVLMaps](https://github.com/avlmaps/AVLMaps)
 
 ## 容易混淆的实验条件
 
@@ -61,6 +81,19 @@ $$
 $$
 
 上述表达式假定最短路径长度为正。任务实现应明确处理起点已处于目标区域等边界情况。Habitat 的常见成功条件要求调用 STOP 且目标距离低于阈值，具体实验仍以其任务配置为准。[SPL 评测参考](https://arxiv.org/abs/1807.06757) · [Habitat Success 与 SPL 实现](https://github.com/facebookresearch/habitat-lab/blob/main/habitat-lab/habitat/tasks/nav/nav.py)
+
+<a id="metric-example"></a>
+### 用三条路径理解 SR 与 SPL
+
+![三个相同尺度的路径示例，直接成功的SPL为1，绕行成功为0.5，远离目标停止为0，平均SR为三分之二且平均SPL为0.5](../assets/figures/sr-spl-explained.png)
+
+图中每格为 1 m，起点为蓝色圆点，目标为红色星形，紫色方框表示 STOP 位置。灰色虚线表示最短参考路径，蓝色实线为实际轨迹。三个回合都在无障碍平面上，起点到目标的最短距离均为 4 m，示例成功条件为 STOP 且到目标距离小于 0.5 m。
+
+- **左图直接到达。** 实际路径为 4 m，在目标处停止，单回合成功标记为 1，SPL 为 $4/4=1$。
+- **中图绕行到达。** 实际路径为 $2+4+2=8$ m，同样在目标处停止，SPL 为 $4/8=0.5$。
+- **右图提前停止。** 实际路径为 4 m，停止位置距目标约 2.83 m，成功标记为 0，SPL 为 0。
+
+先逐回合计分，再取平均，得到 $\mathrm{SR}=2/3\approx66.7\%$、$\mathrm{SPL}=(1+0.5+0)/3=0.50$。这些数值对应图中构造的轨迹，用于说明成功条件与路径效率如何共同影响评测。[指标实现](https://github.com/facebookresearch/habitat-lab/blob/main/habitat-lab/habitat/tasks/nav/nav.py)
 
 ## 如何整理可比较的结果
 

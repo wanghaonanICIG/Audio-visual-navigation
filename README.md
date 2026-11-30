@@ -9,6 +9,7 @@
 ## 目录
 
 - [研究范围与主题](#scope)
+- [原理图解](#principles) · [感知与行动](#perception-loop) · [双耳声音](#binaural) · [任务条件](#task-conditions)
 - [入门与综述阅读](#reading)
 - [论文索引](#papers) · [2026](#2026) · [2025](#2025) · [2024](#2024) · [2023](#2023) · [2022](#2022) · [2021](#2021) · [2020](#2020) · [2019](#2019)
 - [主动感知与相关方向](#related)
@@ -29,6 +30,40 @@
 | 噪声、干扰与泛化 | 未听声音、未见场景和多声源条件 | SAAVN、AV-GeN、SA2GVAN、ENMuS |
 | 语言与多模态决策 | 语言辅助、跨模态地图、零样本推理 | AVLEN、AVLMaps、RILA、RAO-Nav |
 | 主动感知与声学行为 | 移动策略、主动回声与噪声感知规划 | VisualEchoes、Move2Hear、ANAVI |
+
+<a id="principles"></a>
+## 原理图解
+
+<a id="perception-loop"></a>
+### 从感知到行动
+
+![视听导航闭环，声音与视觉经编码和记忆进入决策，移动改变下一时刻的观测，STOP 结束回合](assets/figures/navigation-loop.png)
+
+**读图顺序从左到右，再沿反馈箭头返回。** 声音编码器提取空间与声音语义线索，视觉编码器提取场景、物体和可通行区域信息。融合模块结合当前观测与历史状态，支持目标估计、路点选择或动作决策。移动和转向会改变下一时刻的观测，STOP 则结束当前回合。
+
+图中展示概念性信息流，具体实现可以合并模块。AV-Nav 学习导航策略，AV-WaN 显式选择中间路点，SAVi 引入目标表征与外部记忆。语言或目标提示是否可用，由任务定义决定。[AV-Nav](https://github.com/facebookresearch/sound-spaces/tree/main/ss_baselines/av_nav) · [AV-WaN](https://github.com/facebookresearch/sound-spaces/tree/main/ss_baselines/av_wan) · [SAVi](https://github.com/facebookresearch/sound-spaces/tree/main/ss_baselines/savi)
+
+<a id="binaural"></a>
+### 声音如何提供空间线索
+
+![声源经直达与反射路径到达左右耳，接收信号存在时间与幅度差，底部给出双耳卷积模型](assets/figures/binaural-acoustics.png)
+
+- **看两路信号的相对到达时间。** 图中声源位于接收者左侧，直达声较早到达左通道。定义时间差为 $\Delta t=t_R-t_L$，该示例中时间差为正。
+- **看幅度与反射尾部。** 双耳声级差能够提供方向线索，场景中的遮挡、材料和混响也会改变接收信号。定位通常还需要结合视觉与移动产生的新观测。
+- **看底部的卷积关系。** $s$ 是声源波形，$h_L,h_R$ 是给定声源与接收者姿态下的左右通道房间脉冲响应，$n_L,n_R$ 表示附加噪声，星号表示卷积。声源或接收者移动后，相应声学响应需要更新。
+
+图中的传播路径与波形为教学构造示例。SoundSpaces 的声学传感器和卷积实现提供对应的仿真原理，阅读指南进一步展示官方教程保存的 RIR 波形。[SoundSpaces 2.0](https://github.com/facebookresearch/sound-spaces/blob/main/SoundSpaces2.md) · [声音生成实现](https://github.com/facebookresearch/sound-spaces/blob/main/soundspaces/simulator.py) · [RIR 图解](docs/reading-guide.md#rir)
+
+<a id="task-conditions"></a>
+### 如何阅读不同任务条件
+
+![四种典型条件，分别为持续声音、间歇声音、移动声源和带干扰声的指定目标导航](assets/figures/task-conditions.png)
+
+**先看目标位置，再看声音时间轴。** 上排保持目标位置固定，红色时间格表示发声，空白格表示静音。下排左图展示目标从 S1 移动到 S2、S3，智能体需要持续更新估计。下排右图中的 S 是任务指定目标，D1、D2 为同时发声的干扰源。
+
+这些条件可以组合，例如移动目标也可能间歇发声。图中星形标记用于解释实验中的声源位置，策略可获得的观测由任务协议规定。图示的反复发声与静音是一种一般设定，具体论文还可能采用一次发声结束后持续静音的设置。[DAV-Nav](https://github.com/robot-learning-freiburg/Dav-Nav) · [SoundSpaces 任务实现](https://github.com/facebookresearch/sound-spaces/blob/main/soundspaces/tasks/semantic_audionav_task.py)
+
+更多图解介绍静音后的记忆与规划，以及成功率和路径效率如何计分。[记忆与地图](docs/reading-guide.md#memory-map) · [SR / SPL 路径示例](docs/reading-guide.md#metric-example)
 
 <a id="reading"></a>
 ## 入门与综述阅读
@@ -112,6 +147,10 @@
 
 以下工作提供移动决策、空间表征和声学行为的相关研究背景，条目注明其优化目标。
 
+![VisualEchoes 官方示意图，机器人发出 3 毫秒扫频，房间中的传播形成左右耳回声，黄色点为场景采样位置](assets/figures/visualechoes-teaser.png)
+
+**VisualEchoes 图解。** 从左下角的 3 ms 扫频信号开始看，主动发出的声音与房间几何结构相互作用，在左上角形成 L、R 两个通道的回声。中央黄色点表示场景采样位置。回声提供与空间结构相关的信息，研究利用这些信息学习视觉空间表征。图源为 Gao 等人的 VisualEchoes 官方项目，采用 CC BY 4.0 许可。[原图与项目说明](https://github.com/facebookresearch/VisualEchoes/blob/1c2dbf4300fe4f8294b7435e510dd5e2d56ff7d2/README.md) · [图像来源记录](assets/figures/SOURCES.md)
+
 - **ANAVI: Audio Noise Awareness using Visuals of Indoor environments for NAVIgation**（CoRL 2024）。`噪声感知` `路径规划`
   从室内视觉估计机器人行动在听者位置产生的噪声，为降低噪声影响的路径规划提供支持。[论文](https://arxiv.org/abs/2410.18932) · [代码](https://github.com/vidhiJain/anavi)
 
@@ -155,6 +194,8 @@
 - AVLEN README 中部分预训练权重链接仍为占位地址，权重可获取性有待补充确认。[官方仓库](https://github.com/merlresearch/avlen)
 
 引用研究工作时，请使用各论文的正式引用信息。`references.bib` 汇总了当前取得的作者公开元数据，其覆盖范围随核实进度更新。[BibTeX](references.bib)
+
+本仓库绘制的原理图使用构造示例解释概念，复用的官方图片在图注中标明作者、出处与许可。完整记录见图像来源说明。[图片来源与许可](assets/figures/SOURCES.md)
 
 <a id="contributing"></a>
 ## 参与贡献
