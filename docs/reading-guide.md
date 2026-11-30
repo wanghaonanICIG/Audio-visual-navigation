@@ -2,6 +2,8 @@
 
 视听导航研究智能体如何结合声音、视觉和行动，在三维环境中定位目标、选择路径并决定何时停止。声音提供空间和语义线索，视觉提供障碍物、可通行区域和物体信息，历史观测帮助处理遮挡与声音中断。SoundSpaces 和 Semantic Audio-Visual Navigation 是理解任务设置的两个起点。[SoundSpaces](https://github.com/facebookresearch/sound-spaces) · [SAVi](https://github.com/facebookresearch/sound-spaces/tree/main/ss_baselines/savi)
 
+本页先介绍任务、实验条件与指标。需要进一步理解模型内部机制时，可结合 11 张细节图阅读声音表示、注意力、坐标对齐、路点规划和语言交互。[关键方法图解](method-details.md)
+
 ## 任务与方法框架
 
 下面展示常见的信息流。具体模型可能采用端到端策略、显式地图或分层规划。
@@ -46,7 +48,7 @@ $$
 
 1. 首次观测提供粗略方向或位置线索，目标仍可能位于较大的候选区域。
 2. 换位后的声音与视觉观测为位置估计补充约束，智能体将新线索与历史信息结合。
-3. 声音中断后，历史线索仍可支持搜索；规划需要同时考虑视觉提供的可通行区域和障碍。
+3. 声音中断后，历史线索仍可支持搜索，规划需要同时考虑视觉提供的可通行区域和障碍。
 
 图中候选区域为手工构造示例，用于解释记忆与规划之间的关系。具体方法可以保存历史特征、目标表征或显式地图。SAVi 使用目标表征与外部记忆，AVLMaps 将跨模态信息存入三维地图，两者提供不同的阅读切入点。[SAVi](https://github.com/facebookresearch/sound-spaces/tree/main/ss_baselines/savi) · [AVLMaps](https://github.com/avlmaps/AVLMaps)
 
@@ -118,6 +120,8 @@ SoundSpaces 1.0 和 2.0 产生的脉冲响应存在差异，SAVi 官方也记录
 2. **理解规划、语义与记忆。** 对照 AV-WaN 的路点决策和 SAVi 的目标表征与外部记忆。[2021 年论文](../README.md#2021)
 3. **阅读鲁棒性与泛化。** 从 SAAVN、AV-GeN、SA2GVAN 到 ENMuS，逐项记录干扰声、未听声音及多声源条件。[2022 年论文](../README.md#2022) · [2023 年论文](../README.md#2023) · [2025 年论文](../README.md#2025)
 4. **按目标选择拓展。** 语言与多模态提示可读 AVLEN、AVLMaps、RILA，动态目标可读 DAV-Nav，连续空间任务可读 SoundSpaces 2.0 和 SAVN-CE。[论文索引](../README.md#papers)
+
+完成基础阅读后，可按“声音表示 → 模态融合 → 目标与记忆 → 规划 → 评测”的顺序查看详细图解，再按研究兴趣阅读多声源、移动目标、连续声学和语言询问。[11 张关键方法图解](method-details.md)
 
 ## 综述笔记模板
 

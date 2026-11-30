@@ -10,6 +10,7 @@
 
 - [研究范围与主题](#scope)
 - [原理图解](#principles) · [感知与行动](#perception-loop) · [双耳声音](#binaural) · [任务条件](#task-conditions)
+- [重要方法细节](#method-details) · [11 张详细图解](docs/method-details.md)
 - [入门与综述阅读](#reading)
 - [论文索引](#papers) · [2026](#2026) · [2025](#2025) · [2024](#2024) · [2023](#2023) · [2022](#2022) · [2021](#2021) · [2020](#2020) · [2019](#2019)
 - [主动感知与相关方向](#related)
@@ -65,10 +66,56 @@
 
 更多图解介绍静音后的记忆与规划，以及成功率和路径效率如何计分。[记忆与地图](docs/reading-guide.md#memory-map) · [SR / SPL 路径示例](docs/reading-guide.md#metric-example)
 
+<a id="method-details"></a>
+## 重要方法细节
+
+从下面四张图进一步理解模型输入、融合计算、局部规划和地图检索。完整指南包含 **11 张细节图**，逐图介绍信号与坐标定义、信息流、数值示例及对应研究。本仓库目前共收录 **18 张原理与方法图片**。[关键方法图解](docs/method-details.md) · [图像来源](assets/figures/SOURCES.md)
+
+### 双耳波形怎样变成模型输入
+
+![双耳构造波形经过STFT形成共用色标的幅度谱，右侧列出对数幅度、双耳声级差与相位差](assets/figures/audio-representations.png)
+
+左侧比较左右通道的时间与幅度变化，中间展示由波形实际计算得到的 STFT，右侧列出可供模型使用的表示。示例使用 25 ms 窗口、10 ms 帧移和 512 点 FFT。阅读时注意区分窗口长度、变换长度与帧移，并核对模型是否保留相位信息。[频谱参数与公式](docs/method-details.md#audio-representations) · [SoundSpaces 音频观测](https://github.com/facebookresearch/sound-spaces/blob/287184fd7067a0385558492716355c54875500ee/soundspaces/tasks/nav.py)
+
+### 跨模态注意力如何选择视觉信息
+
+![音频查询与四个视觉区域的键计算相似度，经softmax归一化后对视觉值向量加权汇总](assets/figures/cross-modal-attention.png)
+
+沿“音频查询 → 与视觉区域匹配 → softmax → 加权汇总”阅读。图中四个权重约为 0.044、0.120、0.242、0.594，总和为 1。该图解释通用的注意力计算，具体模型的查询来源、历史输入和多头结构需要继续对照论文。[注意力公式与读图说明](docs/method-details.md#cross-modal-attention) · [PyTorch 注意力实现](https://github.com/pytorch/pytorch/blob/main/torch/nn/modules/activation.py)
+
+### 为什么在目标与动作之间设置路点
+
+![地图上用中间路点引导避障路径，右侧给出高层路点选择、局部控制、观测与地图更新循环](assets/figures/hierarchical-waypoints.png)
+
+先关注当前路点 $w_1$ 及其蓝色局部路径，再看后续路点 $w_2$。高层选择阶段性目的地，局部规划器据此执行动作，并利用新观测更新地图。AV-WaN 的局部循环还会检查路点是否到达、是否可达及回合是否结束。[路点执行细节](docs/method-details.md#hierarchical-waypoints) · [AV-WaN 实现](https://github.com/facebookresearch/sound-spaces/blob/main/ss_baselines/av_wan/mapnav_env.py)
+
+### 多模态查询怎样变成导航目标
+
+![视听信息写入空间地图，查询与兼容特征计算相似度，选择候选位置后沿可通行路径导航](assets/figures/multimodal-map-query.png)
+
+左侧建立带位置的多模态表示，中间将查询与兼容的地图特征匹配，右侧把候选位置交给路径规划。0.92、0.60、0.18 是教学构造的相似度，绿色路线展示目标检索后仍需处理障碍。俯视网格帮助理解 AVLMaps 三维地图中的空间关系。[地图与检索公式](docs/method-details.md#multimodal-map-query) · [AVLMaps](https://github.com/avlmaps/AVLMaps)
+
+### 全部细节图索引
+
+| 图解主题 | 重点观察的细节 |
+| --- | --- |
+| [双耳波形与时频特征](docs/method-details.md#audio-representations) | 窗口、帧移、幅度谱、ILD 与 IPD |
+| [跨模态注意力](docs/method-details.md#cross-modal-attention) | Q / K / V、相似度、归一化与加权汇总 |
+| [语义目标与历史记忆](docs/method-details.md#semantic-goal-memory) | 类别、位置、自运动对齐与静音后的决策 |
+| [分层路点规划](docs/method-details.md#hierarchical-waypoints) | 当前路点、局部避障与重新决策 |
+| [多声源目标判断](docs/method-details.md#multi-source-grounding) | 声音混合、目标提示与候选区域 |
+| [连续声学渲染](docs/method-details.md#continuous-acoustics) | 预计算节点索引、连续位姿与 RIR 更新 |
+| [移动声源追踪](docs/method-details.md#moving-source-tracking) | 坐标系、位置预测与新观测修正 |
+| [多模态地图检索](docs/method-details.md#multimodal-map-query) | 兼容特征、候选评分与可达路径 |
+| [语言询问策略](docs/method-details.md#language-query-policy) | 询问时机、外部答复与交互预算 |
+| [策略训练与独立评测](docs/method-details.md#embodied-learning-loop) | 交互轨迹、奖励、PPO 与固定参数评测 |
+| [场景与声音泛化](docs/method-details.md#generalization-protocol) | 四种测试组合、声音样本与类别划分 |
+
 <a id="reading"></a>
 ## 入门与综述阅读
 
 - **任务、方法与指标。** 本仓库的阅读指南介绍任务设置、方法框架、SR / SPL、实验条件和论文笔记模板。[阅读指南](docs/reading-guide.md)
+- **重要方法细节。** 用 11 张图进一步理解时频特征、模态融合、目标记忆、规划与交互，配有公式、构造示例和实现入口。[详细图解](docs/method-details.md)
 - **声学仿真概念。** 官方 SoundSpaces 2.0 教程展示音频传感器、声源位置与房间脉冲响应的关系。[官方 Notebook](https://github.com/facebookresearch/sound-spaces/blob/main/examples/soundspaces2_quick_tutorial.ipynb) · [API 说明](https://github.com/facebookresearch/sound-spaces/blob/main/SoundSpaces2.md)
 - **数据组织。** SoundSpaces 官方说明介绍 RIR、场景 metadata、导航 episode 与声音文件的组织方式。[数据说明](https://github.com/facebookresearch/sound-spaces/blob/main/soundspaces/README.md)
 - **引用管理。** 已取得作者公开引用元数据的条目提供 BibTeX，可用于组织阅读笔记与写作引用。[references.bib](references.bib)
