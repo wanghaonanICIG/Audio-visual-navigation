@@ -1,6 +1,6 @@
 # 图像来源与说明
 
-图片整理日期为 2026-11-30。原理示意图配有中文标注，官方图配有出处与许可信息。README、阅读指南和关键方法图解中的图片均保存在本仓库的 `assets/figures/` 目录。
+图片整理更新于 2026-12-01。原理示意图配有中文标注，官方图配有出处与许可信息。README、入门教程、阅读指南和关键方法图解中的图片均保存在本仓库的 `assets/figures/` 目录。
 
 ## 本仓库绘制的教学示意图
 
@@ -8,6 +8,10 @@
 
 | 文件 | 说明 | 原理参考 |
 | --- | --- | --- |
+| [first-navigation-episode.png](first-navigation-episode.png) | 四邻接网格中的完整教学回合，展示发声、绕障、静音后的搜索和 STOP，构造路线长 10 m | [SoundSpaces 任务与数据](https://github.com/facebookresearch/sound-spaces/blob/main/soundspaces/README.md)、[SAVi](https://github.com/facebookresearch/sound-spaces/tree/main/ss_baselines/savi)、[Habitat 成功与 SPL](https://github.com/facebookresearch/habitat-lab/blob/main/habitat-lab/habitat/tasks/nav/nav.py) |
+| [navigation-task-map.png](navigation-task-map.png) | PointGoal、ObjectGoal、AudioGoal 与 Semantic AudioGoal 的目标提示和任务需求，场景与路线为教学构造 | [点目标定义](https://github.com/facebookresearch/habitat-lab/blob/main/habitat-lab/habitat/tasks/nav/nav.py)、[对象目标定义](https://github.com/facebookresearch/habitat-lab/blob/main/habitat-lab/habitat/tasks/nav/object_nav_task.py)、[SAVi](https://github.com/facebookresearch/sound-spaces/tree/main/ss_baselines/savi) |
+| [ecosystem-layers.png](ecosystem-layers.png) | 场景资产、仿真、任务、策略和评测的概念分工，以及独立声音文件与 RIR 卷积形成观测 | [Habitat-Sim](https://github.com/facebookresearch/habitat-sim)、[Habitat-Lab](https://github.com/facebookresearch/habitat-lab)、[SoundSpaces 数据组织](https://github.com/facebookresearch/sound-spaces/blob/main/soundspaces/README.md) |
+| [observation-vs-truth.png](observation-vs-truth.png) | 策略观测、仿真真值、训练奖励和评测信息的分工，注明可用输入与 Oracle 条件 | [SoundSpaces 传感器](https://github.com/facebookresearch/sound-spaces/blob/287184fd7067a0385558492716355c54875500ee/soundspaces/tasks/nav.py)、[奖励与成功条件](https://github.com/facebookresearch/sound-spaces/blob/main/ss_baselines/common/environments.py) |
 | [navigation-loop.png](navigation-loop.png) | 感知编码、融合记忆、决策与行动反馈的概念性信息流 | [AV-Nav](https://github.com/facebookresearch/sound-spaces/tree/main/ss_baselines/av_nav)、[AV-WaN](https://github.com/facebookresearch/sound-spaces/tree/main/ss_baselines/av_wan)、[SAVi](https://github.com/facebookresearch/sound-spaces/tree/main/ss_baselines/savi) |
 | [binaural-acoustics.png](binaural-acoustics.png) | 左右通道的到达时间、幅度、反射与 RIR 卷积关系 | [SoundSpaces 2.0](https://github.com/facebookresearch/sound-spaces/blob/main/SoundSpaces2.md)、[声音生成实现](https://github.com/facebookresearch/sound-spaces/blob/main/soundspaces/simulator.py) |
 | [task-conditions.png](task-conditions.png) | 持续或间歇发声、目标运动与干扰声等可组合条件 | [DAV-Nav](https://github.com/robot-learning-freiburg/Dav-Nav)、[语义导航任务](https://github.com/facebookresearch/sound-spaces/blob/main/soundspaces/tasks/semantic_audionav_task.py) |
@@ -37,4 +41,4 @@
 
 图片来自 **SoundSpaces 2.0: A Simulation Platform for Visual-Acoustic Learning** 项目的官方教程，由 SoundSpaces 项目作者提供，采用 **CC BY 4.0** 许可。该 PNG 从 Notebook 中保存的首个 `image/png` 输出直接提取，对应 `waveshow(ir[0, :10000], 48000)`。图中展示单通道 RIR 的前 10,000 个采样点，约 0.208 秒。[固定版本 Notebook](https://github.com/facebookresearch/sound-spaces/blob/287184fd7067a0385558492716355c54875500ee/examples/soundspaces2_quick_tutorial.ipynb) · [项目作者与论文](https://github.com/facebookresearch/sound-spaces/blob/287184fd7067a0385558492716355c54875500ee/README.md) · [原始许可](https://github.com/facebookresearch/sound-spaces/blob/287184fd7067a0385558492716355c54875500ee/LICENSE) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-回到图解入口。[原理图解](../../README.md#principles) · [阅读指南](../../docs/reading-guide.md) · [关键方法图解](../../docs/method-details.md)
+回到图解入口。[零基础入门](../../docs/beginner-guide.md) · [原理图解](../../README.md#principles) · [阅读指南](../../docs/reading-guide.md) · [关键方法图解](../../docs/method-details.md)

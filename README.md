@@ -6,8 +6,11 @@
 
 当前收录文献覆盖 **2019–2026**，资料核对日期为 **2026-11-30**。首版以作者和机构公开的论文信息、代码仓库及项目资料为依据，后续可通过 Issue 或 Pull Request 补充。
 
+**第一次接触这个方向，可以从零基础入门开始。** 先看一个完整导航回合，再理解传感器、记忆与规划，最后按精读卡阅读原始论文。入门材料更新于 **2026-12-01**，可以在不运行代码的情况下完成阅读与自测。[零基础入门](docs/beginner-guide.md) · [术语速查](docs/glossary.md) · [六篇核心论文精读](docs/paper-reading-path.md)
+
 ## 目录
 
+- [新手从这里开始](#start-here) · [完整导航回合](docs/beginner-guide.md#first-episode) · [术语与问答](docs/glossary.md)
 - [研究范围与主题](#scope)
 - [原理图解](#principles) · [感知与行动](#perception-loop) · [双耳声音](#binaural) · [任务条件](#task-conditions)
 - [重要方法细节](#method-details) · [11 张详细图解](docs/method-details.md)
@@ -17,6 +20,33 @@
 - [仿真平台、数据集与基准](#resources)
 - [核验说明与引用](#verification)
 - [参与贡献](#contributing)
+
+<a id="start-here"></a>
+## 新手从这里开始
+
+### 先用一次导航理解整个问题
+
+![智能体在四个阶段绕过墙壁寻找固定声源，声音停止后利用记忆继续导航，最终到达目标并调用STOP](assets/figures/first-navigation-episode.png)
+
+从左上到右下阅读。声音提供目标线索，视觉帮助寻找通道，历史信息支持静音后的搜索，最后由策略决定何时停止。图中每格为 1 m，路线长 $3+4+3=10$ m。完整地图与红星用于解释场景，策略能读取什么信息由任务配置决定。入门教程会逐阶段说明这个例子，并据此手算 SR 与 SPL。[完整回合解读](docs/beginner-guide.md#first-episode) · [计分练习](docs/beginner-guide.md#evaluation)
+
+### 再分清资源和算法各自的作用
+
+![场景、仿真与声学、任务回合、导航方法和评测的职责，以及声音样本与RIR卷积生成双耳观测的关系](assets/figures/ecosystem-layers.png)
+
+Replica 和 Matterport3D 提供场景，Habitat 与 SoundSpaces 提供仿真及任务支持，AV-Nav、AV-WaN、SAVi 等方法根据观测选择行动。声音文件描述发声内容，RIR 描述相应位置的传播响应，两者共同生成接收声音。先了解这些职责，再阅读模型结构和实验配置。[资源分工解读](docs/beginner-guide.md#ecosystem) · [四类任务的目标提示](docs/beginner-guide.md#task-map) · [策略实际知道什么](docs/beginner-guide.md#observations)
+
+### 按需要选择阅读材料
+
+| 阅读顺序 | 材料 | 你能学到什么 |
+| --- | --- | --- |
+| 1 | [零基础入门](docs/beginner-guide.md) | 六个基本词、完整回合、四张基础图、训练奖励与指标算例，以及六道自测 |
+| 随时查阅 | [术语与新手问答](docs/glossary.md) | 42 个术语、10 组常见符号和八个常见疑问 |
+| 2 | [关键方法图解](docs/method-details.md) | 用 11 张图理解频谱、注意力、记忆、规划、追踪和交互 |
+| 3 | [核心论文精读路线](docs/paper-reading-path.md) | 六篇精读卡、18 个阅读问题、一份定性笔记和消融结果练习 |
+| 4 | [实验与指标阅读指南](docs/reading-guide.md) | 核对任务条件、SR / SPL、泛化划分与可比较的实验设置 |
+
+建议先按 SoundSpaces → AV-WaN → SAVi 理解任务、路点和记忆，再阅读 SoundSpaces 2.0、AVLEN 与 AVLMaps。精读路线提供每篇需要寻找的输入定义、模块关系和实验证据。[分单元阅读安排](docs/beginner-guide.md#study-plan) · [六篇精读卡](docs/paper-reading-path.md#core-papers)
 
 <a id="scope"></a>
 ## 研究范围与主题
@@ -69,7 +99,7 @@
 <a id="method-details"></a>
 ## 重要方法细节
 
-从下面四张图进一步理解模型输入、融合计算、局部规划和地图检索。完整指南包含 **11 张细节图**，逐图介绍信号与坐标定义、信息流、数值示例及对应研究。本仓库目前共收录 **18 张原理与方法图片**。[关键方法图解](docs/method-details.md) · [图像来源](assets/figures/SOURCES.md)
+从下面四张图进一步理解模型输入、融合计算、局部规划和地图检索。完整指南包含 **11 张细节图**，逐图介绍信号与坐标定义、信息流、数值示例及对应研究。本仓库目前共收录 **22 张入门、原理与方法图片**。[关键方法图解](docs/method-details.md) · [图像来源](assets/figures/SOURCES.md)
 
 ### 双耳波形怎样变成模型输入
 
@@ -114,6 +144,7 @@
 <a id="reading"></a>
 ## 入门与综述阅读
 
+- **从基础到原始论文。** 零基础教程串起完整回合与模型模块，术语表提供快速查询，六篇精读卡帮助组织问题和笔记。[零基础入门](docs/beginner-guide.md) · [术语表](docs/glossary.md) · [精读路线](docs/paper-reading-path.md)
 - **任务、方法与指标。** 本仓库的阅读指南介绍任务设置、方法框架、SR / SPL、实验条件和论文笔记模板。[阅读指南](docs/reading-guide.md)
 - **重要方法细节。** 用 11 张图进一步理解时频特征、模态融合、目标记忆、规划与交互，配有公式、构造示例和实现入口。[详细图解](docs/method-details.md)
 - **声学仿真概念。** 官方 SoundSpaces 2.0 教程展示音频传感器、声源位置与房间脉冲响应的关系。[官方 Notebook](https://github.com/facebookresearch/sound-spaces/blob/main/examples/soundspaces2_quick_tutorial.ipynb) · [API 说明](https://github.com/facebookresearch/sound-spaces/blob/main/SoundSpaces2.md)

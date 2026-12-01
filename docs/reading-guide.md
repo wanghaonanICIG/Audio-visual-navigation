@@ -2,7 +2,7 @@
 
 视听导航研究智能体如何结合声音、视觉和行动，在三维环境中定位目标、选择路径并决定何时停止。声音提供空间和语义线索，视觉提供障碍物、可通行区域和物体信息，历史观测帮助处理遮挡与声音中断。SoundSpaces 和 Semantic Audio-Visual Navigation 是理解任务设置的两个起点。[SoundSpaces](https://github.com/facebookresearch/sound-spaces) · [SAVi](https://github.com/facebookresearch/sound-spaces/tree/main/ss_baselines/savi)
 
-本页先介绍任务、实验条件与指标。需要进一步理解模型内部机制时，可结合 11 张细节图阅读声音表示、注意力、坐标对齐、路点规划和语言交互。[关键方法图解](method-details.md)
+本页先介绍任务、实验条件与指标。初次接触时，可以先读零基础教程中的完整回合，再回到本页核对实验。需要进一步理解模型内部机制时，可结合 11 张细节图阅读声音表示、注意力、坐标对齐、路点规划和语言交互。[零基础教程](beginner-guide.md) · [术语速查](glossary.md) · [关键方法图解](method-details.md)
 
 ## 任务与方法框架
 
@@ -121,7 +121,7 @@ SoundSpaces 1.0 和 2.0 产生的脉冲响应存在差异，SAVi 官方也记录
 3. **阅读鲁棒性与泛化。** 从 SAAVN、AV-GeN、SA2GVAN 到 ENMuS，逐项记录干扰声、未听声音及多声源条件。[2022 年论文](../README.md#2022) · [2023 年论文](../README.md#2023) · [2025 年论文](../README.md#2025)
 4. **按目标选择拓展。** 语言与多模态提示可读 AVLEN、AVLMaps、RILA，动态目标可读 DAV-Nav，连续空间任务可读 SoundSpaces 2.0 和 SAVN-CE。[论文索引](../README.md#papers)
 
-完成基础阅读后，可按“声音表示 → 模态融合 → 目标与记忆 → 规划 → 评测”的顺序查看详细图解，再按研究兴趣阅读多声源、移动目标、连续声学和语言询问。[11 张关键方法图解](method-details.md)
+完成基础阅读后，可按“声音表示 → 模态融合 → 目标与记忆 → 规划 → 评测”的顺序查看详细图解，再按研究兴趣阅读多声源、移动目标、连续声学和语言询问。精读路线提供六篇论文的阅读问题、填好的定性笔记和消融结果练习。[11 张关键方法图解](method-details.md) · [六篇核心论文精读](paper-reading-path.md)
 
 ## 综述笔记模板
 
