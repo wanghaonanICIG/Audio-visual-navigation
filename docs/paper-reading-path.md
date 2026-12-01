@@ -244,5 +244,8 @@ AVLMaps 将音频、视觉和语言相关信息组织成开放词汇三维地图
 | 未听过的声音或未见过的场景会带来什么问题 | AV-GeN、SA2GVAN | [声音与场景泛化](method-details.md#generalization-protocol) |
 | 声音停止后，连续环境中的目标记忆怎样发挥作用 | SAVN-CE / MAGNet | [目标与历史记忆](method-details.md#semantic-goal-memory) · [连续声学](method-details.md#continuous-acoustics) |
 | 语言帮助如何发展为对话或语言模型规划 | CAVEN、RILA | [语言询问决策](method-details.md#language-query-policy) |
+| 能否预测行动后的观测，并用预测帮助学习策略 | DreamerV3、Dreamer4、TD-MPC2、Plan2Explore | [世界模型与探索选读](rl-and-agents.md#world-models) |
+| 如何在多个目标与多次尝试之间利用记忆 | GOAT-Bench、ReAct、Reflexion、Voyager | [具身导航](rl-and-agents.md#embodied-navigation) · [语言智能体](rl-and-agents.md#language-agents) |
+| 预训练动作模型怎样通过交互进一步适配 | OpenVLA-OFT、RL4VLA、SimpleVLA-RL | [监督适配与强化学习](rl-and-agents.md#robot-policy-learning) |
 
 各工作的原文、发表信息和官方资源可从首页论文索引进入。阅读新的方法时，继续记录它增加了哪些输入、资源和任务条件。[论文索引](../README.md#papers) · [任务与指标阅读指南](reading-guide.md) · [全部方法图解](method-details.md)

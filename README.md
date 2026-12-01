@@ -4,7 +4,9 @@
 
 本仓库面向视听具身导航（Audio-Visual Embodied Navigation），收集利用声音、视觉与行动完成目标搜索和导航的研究。采用中文导读、英文论文原题、年份索引和主题标签，帮助开展文献阅读与综述写作。
 
-当前收录文献覆盖 **2019–2026**，资料核对日期为 **2026-11-30**。首版以作者和机构公开的论文信息、代码仓库及项目资料为依据，后续可通过 Issue 或 Pull Request 补充。
+当前收录文献覆盖 **2019–2026**，最近增补日期为 **2026-12-01**。条目以作者和机构公开的论文信息、代码仓库及项目资料为依据，后续可通过 Issue 或 Pull Request 补充。
+
+目前索引 **44 篇论文**，包括 19 篇直接视听导航研究、6 篇主动感知相关工作和 19 篇强化学习与智能体选读，另收录持续学习研究项目。参考文献文件提供 **37 条 BibTeX**。[论文索引](#papers) · [强化学习与智能体](#rl-agents) · [引用文件](references.bib)
 
 **第一次接触这个方向，可以从零基础入门开始。** 先看一个完整导航回合，再理解传感器、记忆与规划，最后按精读卡阅读原始论文。入门材料更新于 **2026-12-01**，可以在不运行代码的情况下完成阅读与自测。[零基础入门](docs/beginner-guide.md) · [术语速查](docs/glossary.md) · [六篇核心论文精读](docs/paper-reading-path.md)
 
@@ -17,6 +19,7 @@
 - [入门与综述阅读](#reading)
 - [论文索引](#papers) · [2026](#2026) · [2025](#2025) · [2024](#2024) · [2023](#2023) · [2022](#2022) · [2021](#2021) · [2020](#2020) · [2019](#2019)
 - [主动感知与相关方向](#related)
+- [强化学习与智能体](#rl-agents) · [19 篇专题选读](docs/rl-and-agents.md)
 - [仿真平台、数据集与基准](#resources)
 - [核验说明与引用](#verification)
 - [参与贡献](#contributing)
@@ -61,6 +64,8 @@ Replica 和 Matterport3D 提供场景，Habitat 与 SoundSpaces 提供仿真及�
 | 噪声、干扰与泛化 | 未听声音、未见场景和多声源条件 | SAAVN、AV-GeN、SA2GVAN、ENMuS |
 | 语言与多模态决策 | 语言辅助、跨模态地图、零样本推理 | AVLEN、AVLMaps、RILA、RAO-Nav |
 | 主动感知与声学行为 | 移动策略、主动回声与噪声感知规划 | VisualEchoes、Move2Hear、ANAVI |
+| 强化学习与世界模型 | 交互预算、动作预测、探索与分层策略 | DD-PPO、DreamerV3 / V4、TD-MPC2、Plan2Explore、Director |
+| 具身智能体与策略适配 | 视觉语言导航、经验记忆、技能与后训练 | NaVILA、Uni-NaVid、GOAT-Bench、ReAct、RL4VLA |
 
 <a id="principles"></a>
 ## 原理图解
@@ -150,6 +155,7 @@ Replica 和 Matterport3D 提供场景，Habitat 与 SoundSpaces 提供仿真及�
 - **声学仿真概念。** 官方 SoundSpaces 2.0 教程展示音频传感器、声源位置与房间脉冲响应的关系。[官方 Notebook](https://github.com/facebookresearch/sound-spaces/blob/main/examples/soundspaces2_quick_tutorial.ipynb) · [API 说明](https://github.com/facebookresearch/sound-spaces/blob/main/SoundSpaces2.md)
 - **数据组织。** SoundSpaces 官方说明介绍 RIR、场景 metadata、导航 episode 与声音文件的组织方式。[数据说明](https://github.com/facebookresearch/sound-spaces/blob/main/soundspaces/README.md)
 - **引用管理。** 已取得作者公开引用元数据的条目提供 BibTeX，可用于组织阅读笔记与写作引用。[references.bib](references.bib)
+- **强化学习与智能体进展。** 从导航策略训练延伸到世界模型、主动探索、语言智能体和 VLA 后训练，每篇说明原任务与视听导航的联系。[专题选读](docs/rl-and-agents.md) · [本轮论文核验记录](docs/paper-verification.md)
 
 <a id="papers"></a>
 ## 论文索引
@@ -177,6 +183,9 @@ Replica 和 Matterport3D 提供场景，Habitat 与 SoundSpaces 提供仿真及�
 - **RILA: Reflective and Imaginative Language Agent for Zero-Shot Semantic Audio-Visual Navigation**（CVPR 2024）。`语言模型` `零样本` `语义导航`
   让语言规划器反思感知误差，并借助房间布局推断与探索建议进行零样本导航。作者项目资源提供方法介绍和网页源码。[论文](https://openaccess.thecvf.com/content/CVPR2024/papers/Yang_RILA_Reflective_and_Imaginative_Language_Agent_for_Zero-Shot_Semantic_Audio-Visual_CVPR_2024_paper.pdf) · [项目](https://rila-savn.github.io/RILA/) · [作者发表记录](https://github.com/MiicheYang/MiicheYang.github.io/blob/main/index.html)
 
+- **Sim2Real Transfer for Audio-Visual Navigation with Frequency-Adaptive Acoustic Field Prediction**（arXiv 2024，作者主页另列 CVPR Embodied AI Workshop 2024）。`Sim2Real` `声场预测`
+  研究通过频率自适应声场预测改善视听导航的仿真到真实迁移。当前核实到论文与项目入口，代码公开状态待确认。[论文](https://arxiv.org/abs/2405.02821) · [官方项目](https://vision.cs.utexas.edu/projects/sim2real/) · [作者记录](https://github.com/jordi1215/jordi1215.github.io/blob/main/index.html)
+
 ### 2023
 
 - **Audio Visual Language Maps for Robot Navigation**（ISER 2023）。`多模态地图` `开放词汇`
@@ -187,6 +196,9 @@ Replica 和 Matterport3D 提供场景，Habitat 与 SoundSpaces 提供仿真及�
 
 - **Catch Me If You Hear Me: Audio-Visual Navigation in Complex Unmapped Environments with Moving Sounds**（IEEE RA-L 2023）。`移动声源` `复杂环境`
   DAV-Nav 研究未知环境中移动声源的追踪与导航，官方实现提供固定或移动声源、不同复杂场景的配置。[论文](https://arxiv.org/abs/2111.14843) · [代码](https://github.com/robot-learning-freiburg/Dav-Nav)
+
+- **Multi-Sense-Rescuer: Multi-Target Audio-Visual Learning and Navigation in Search and Rescue Scenarios**（IROS Learning Robot Super Autonomy Workshop 2023）。`多声源` `多目标访问` `迁移学习`
+  将单目标预训练策略迁移到多个发声目的地的访问与路径规划。多个声源是需要访问的目标，任务与单目标加干扰声的设置不同。作者项目页提供论文入口，保留的 ICRA 2024 投稿声明不作为录用依据。[论文入口与项目](https://kksinghal.github.io/multi-sense-rescuer/) · [代码](https://github.com/softsys4ai/Multi-Sense-Rescuer)
 
 ### 2022
 
@@ -201,6 +213,9 @@ Replica 和 Matterport3D 提供场景，Habitat 与 SoundSpaces 提供仿真及�
 
 - **Towards Generalisable Audio Representations for Audio-Visual Navigation**（CVPR 2022 Embodied AI Workshop）。`声音泛化` `音频表征`
   AV-GeN 关注未听声音条件下的表征泛化，并提供用于 AV-Nav 和 AV-WaN 的 AFSO 实现。[论文](https://arxiv.org/abs/2206.00393) · [代码](https://github.com/ShunqiM/AV-GeN)
+
+- **Pay Self-Attention to Audio-Visual Navigation**（BMVC 2022）。`移动声源` `视听融合` `自注意力`
+  FSAAVN 通过上下文相关的视听自注意力融合学习追逐移动声源，并研究视觉输入、编码器和融合方式的影响。官方仓库仍标注完整代码待发布。[论文](https://arxiv.org/abs/2210.01353) · [项目](https://yyf17.github.io/FSAAVN/) · [仓库状态](https://github.com/yyf17/FSAAVN)
 
 ### 2021
 
@@ -232,6 +247,12 @@ Replica 和 Matterport3D 提供场景，Habitat 与 SoundSpaces 提供仿真及�
 - **ANAVI: Audio Noise Awareness using Visuals of Indoor environments for NAVIgation**（CoRL 2024）。`噪声感知` `路径规划`
   从室内视觉估计机器人行动在听者位置产生的噪声，为降低噪声影响的路径规划提供支持。[论文](https://arxiv.org/abs/2410.18932) · [代码](https://github.com/vidhiJain/anavi)
 
+- **Echo-Enhanced Embodied Visual Navigation**（Neural Computation 2023）。`主动回声` `PointGoal` `协作强化学习`
+  E3VN 将导航机器人与主动回声探测器的策略放入双流 actor–critic 框架联合优化，利用声学感知辅助到达给定点目标。两个策略分别对应机器人和回声探测器，任务目标是 PointGoal。[论文](https://doi.org/10.1162/neco_a_01579) · [官方项目](https://yyf17.github.io/E3VN/)
+
+- **Measuring Acoustics with Collaborative Multiple Agents**（IJCAI 2023）。`多智能体` `主动探索` `RIR 预测`
+  MACMA 让两个机器人协作移动并发射、接收声音，以声学预测精度和空间覆盖引导探索。该工作研究主动声学测量，评价对象包括房间脉冲响应预测。官方仓库目前为占位内容。[论文](https://www.ijcai.org/proceedings/2023/0038.pdf) · [项目](https://yyf17.github.io/MACMA/) · [仓库状态](https://github.com/yyf17/MACMA)
+
 - **Active Audio-Visual Separation of Dynamic Sound Sources**（ECCV 2022）。`主动声源分离` `记忆`
   通过带记忆的移动策略分离随时间变化的目标声音，并改善历史时间步的分离估计，重点评测音频分离质量。[论文](https://arxiv.org/abs/2202.00850) · [代码](https://github.com/SAGNIKMJR/active-av-dynamic-separation)
 
@@ -240,6 +261,25 @@ Replica 和 Matterport3D 提供场景，Habitat 与 SoundSpaces 提供仿真及�
 
 - **VisualEchoes: Spatial Image Representation Learning through Echolocation**（ECCV 2020）。`回声定位` `空间表征`
   利用主动发声产生的回声学习视觉空间表征，官方资源提供 RGB、深度、回声数据与回声生成脚本。[论文](https://arxiv.org/abs/2005.01616) · [数据与脚本](https://github.com/facebookresearch/VisualEchoes)
+
+<a id="rl-agents"></a>
+## 强化学习与智能体
+
+专题新增 **19 篇论文**，覆盖基础强化学习与近期智能体研究。每篇给出准确题名、发表版本、论文与官方资源，以及可以连接到视听导航的具体问题。相邻领域的结果按原任务解释，迁移思路注明仍需视听实验验证。[完整专题](docs/rl-and-agents.md) · [版本与资源核验](docs/paper-verification.md)
+
+| 方向 | 代表工作与版本 | 可以带着什么问题阅读 |
+| --- | --- | --- |
+| 规模化导航强化学习 | DD-PPO，ICLR 2020 | 交互数据量、并行环境与 PPO 训练怎样影响导航策略 |
+| 世界模型与探索 | DreamerV3（Nature 2025）、Dreamer4（arXiv 2025）、TD-MPC2（ICLR 2024）、DayDreamer、Director、Plan2Explore | 如何预测行动结果，利用想象轨迹、子目标或新信息学习策略 |
+| 视觉语言导航与地图 | NaVILA、Uni-NaVid（RSS 2025），VLFM、GOAT-Bench、ConceptGraphs（2024），VLMaps（2023） | 如何组织语义地图、探索前沿、跨目标记忆和高低层控制 |
+| 语言模型智能体 | ReAct、Reflexion、Voyager，2023 | 如何利用新观测、语言反馈与可复用技能更新行动 |
+| 机器人策略后训练 | OpenVLA-OFT、RL4VLA、SimpleVLA-RL，2025 起 | 监督初始化与强化学习分别贡献什么，泛化与交互成本怎样评测 |
+
+**建议阅读路径。** 已读 SoundSpaces 的读者可以先看 DD-PPO，再选择世界模型或主动探索。关注语义地图可从 VLMaps、VLFM 读到已有的 AVLMaps，关注长程决策可读 ReAct、Reflexion 与 GOAT-Bench。NaVILA、Uni-NaVid 连接视觉语言模型与导航行动，VLA 后训练部分则介绍操作任务中的监督适配与 RL 思路。[世界模型](docs/rl-and-agents.md#world-models) · [具身导航](docs/rl-and-agents.md#embodied-navigation) · [语言智能体](docs/rl-and-agents.md#language-agents) · [机器人策略学习](docs/rl-and-agents.md#robot-policy-learning)
+
+专题还提供六个可继续研究的问题，例如预测移动后的双耳观测、用信息驱动探索寻找间歇声源、把失败轨迹整理为经验记忆，以及用有限交互适配预训练策略。[研究问题与比较条件](docs/rl-and-agents.md#research-questions)
+
+**持续学习研究项目。** SPARK-AVN 提供 C-AVN 基准及无预先划分任务的持续视听导航实现，包含单声源、多声源设置和持续训练、评测入口。当前未核实到作者列表、论文链接、年份或发表场所，因此作为研究代码项目收录，暂不生成论文引用。持续学习中的分布变化与单个回合内的声源运动需要分别定义。[SPARK-AVN 项目](https://github.com/SheldonWongww/SPARK-AVN)
 
 <a id="resources"></a>
 ## 仿真平台、数据集与基准
@@ -256,6 +296,8 @@ Replica 和 Matterport3D 提供场景，Habitat 与 SoundSpaces 提供仿真及�
 | Visual-Audio-Room | 视听导航数据 | Look, Listen, and Act 提供的数据集与下载说明。[官方资源](https://github.com/zhang-yw/avn) |
 | BeDAViN | 噪声与多声源导航基准 | ENMuS 工作发布的音频基准及对应导航配置。[代码与数据说明](https://github.com/ZhanboShiAI/ENMuS) |
 | AVLMaps 数据 | 多模态地图构建数据 | 提供采集姿态、数据生成与音视频地图组织说明。[官方数据说明](https://github.com/avlmaps/AVLMaps) |
+| C-AVN / SPARK-AVN | 持续视听导航研究代码与基准 | 提供单声源、多声源、持续训练与评测入口，论文元数据待补。[官方项目](https://github.com/SheldonWongww/SPARK-AVN) |
+| GOAT-Bench | 相邻具身导航基准 | 类别名、语言描述与图像目标下的连续多子任务导航，用于研究记忆复用，未包含音频目标。[官方资源](https://github.com/Ram81/goat-bench) |
 
 使用场景、声音、任务数据和模型时，可从各原始资源页面查阅对应许可和获取要求。SoundSpaces 的衍生任务数据许可随其场景来源而异。[SoundSpaces 许可说明](https://github.com/facebookresearch/sound-spaces#license)
 
@@ -271,7 +313,9 @@ Replica 和 Matterport3D 提供场景，Habitat 与 SoundSpaces 提供仿真及�
 - RILA 的会议与题名依据第一作者的公开发表记录，项目链接提供方法介绍与网页源码。[作者记录](https://github.com/MiicheYang/MiicheYang.github.io/blob/main/index.html) · [项目源码](https://github.com/rila-savn/RILA)
 - AVLEN README 中部分预训练权重链接仍为占位地址，权重可获取性有待补充确认。[官方仓库](https://github.com/merlresearch/avlen)
 
-引用研究工作时，请使用各论文的正式引用信息。`references.bib` 汇总了当前取得的作者公开元数据，其覆盖范围随核实进度更新。[BibTeX](references.bib)
+引用研究工作时，请使用各论文的正式引用信息。`references.bib` 汇总了当前取得的作者或出版方元数据，其覆盖范围随核实进度更新。[BibTeX](references.bib)
+
+2026-12-01 的增补另附核验记录，说明正式版本与预印本差异、代码公开范围及尚待补充的出版信息。DayDreamer 的引用采用出版方元数据，DreamerV3 使用作者更新后的 Nature 题名，SimpleVLA-RL 保留作者预印本引用并注明仓库的 ICLR 2026 声明。[本轮核验记录](docs/paper-verification.md)
 
 本仓库绘制的原理图使用构造示例解释概念，复用的官方图片在图注中标明作者、出处与许可。完整记录见图像来源说明。[图片来源与许可](assets/figures/SOURCES.md)
 
